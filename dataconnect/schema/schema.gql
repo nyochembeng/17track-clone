@@ -1,0 +1,34 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Carrier @table {
+  name: String!
+  trackingUrlPattern: String!
+  logoUrl: String
+}
+
+type Shipment @table {
+  trackingNumber: String!
+  carrier: Carrier!
+  status: String!
+  createdAt: Timestamp!
+  nickname: String
+  description: String
+  expectedDeliveryDate: Date
+  lastUpdated: Timestamp
+  isArchived: Boolean
+  isDelivered: Boolean
+  user: User!
+}
+
+type TrackingUpdate @table {
+  shipment: Shipment!
+  timestamp: Timestamp!
+  status: String!
+  location: String!
+  description: String
+}

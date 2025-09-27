@@ -1,0 +1,23 @@
+mutation AddTrackingUpdate @auth(level: USER) {
+  trackingUpdate_insert(data: {shipmentId: "550e8400-e29b-41d4-a716-446655440000", location: "New York", status: "In transit", timestamp: "2024-01-01T00:00:00Z"})
+}
+
+query GetShipment @auth(level: USER) {
+  shipment(id: "550e8400-e29b-41d4-a716-446655440000") {
+    id
+    trackingNumber
+    status
+  }
+}
+
+mutation UpdateShipmentStatus @auth(level: USER) {
+  shipment_update(id: "550e8400-e29b-41d4-a716-446655440000", data: {status: "Delivered"})
+}
+
+query ListShipments @auth(level: USER) {
+  shipments {
+    id
+    trackingNumber
+    status
+  }
+}
